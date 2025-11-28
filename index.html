@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anniversary — Love Note</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <canvas id="hearts"></canvas>
+
+    <div class="card" role="main" aria-label="Anniversary card">
+      <div class="left">
+        <div class="title"><span class="heart">💗</span>Happy Anniversary — My Love</div>
+        <div class="subtitle">For my sweetest — made just for you</div>
+        <p class="lead">This little page holds our pictures, our short shayari, a video, and small surprises.</p>
+
+        <div class="shayari-box">
+          <div class="top-row">
+            <strong>Shayari & Love Lines</strong>
+            <div class="muted">Add a line and press Add</div>
+          </div>
+          <div class="add-row">
+            <input id="shayariInput" type="text" placeholder="Type a romantic line..." aria-label="shayari input">
+            <button class="btn small" id="addShayariBtn">Add</button>
+          </div>
+          <div id="shayariList" class="shayari-list" aria-live="polite"></div>
+          <div class="controls">
+            <button class="btn small" id="startShayari">Show Slider</button>
+            <button class="small" id="clearShayari">Clear</button>
+          </div>
+        </div>
+
+        <div class="gallery-section">
+          <strong>Photo Gallery</strong>
+          <div class="gallery" id="gallery"></div>
+
+          <div class="controls-row">
+            <label class="uploader" title="Upload images">
+              <input id="imageInput" type="file" accept="image/*" multiple>
+              <span class="muted">Drag & drop images here or</span>
+              <span class="btn small">Choose Files</span>
+            </label>
+            <button class="btn small" id="openSlideshow">Open Slideshow</button>
+            <button class="small" id="rainToggle">Toggle Rain</button>
+          </div>
+        </div>
+
+        <div class="video-section">
+          <strong>Video</strong>
+          <div class="video-row">
+            <input id="videoUrl" type="text" placeholder="Paste video URL (YouTube or direct mp4)">
+            <button class="btn small" id="addVideo">Add</button>
+          </div>
+          <div id="videoPreview" class="videoPreview"></div>
+        </div>
+
+        <div class="bottom-row">
+          <button class="btn small" id="confettiBtn">Surprise ❤️</button>
+          <div class="muted">Background music URL:</div>
+          <input id="musicUrl" type="text" placeholder="mp3 URL (optional)">
+          <button class="small" id="playMusic">Play</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="panel-title">Preview & Bear</div>
+        <div class="muted small-note">Click any thumbnail to open slideshow. Use the "Surprise" button for confetti.</div>
+
+        <div class="bear">
+          <div class="svg-wrap" aria-hidden="true">
+            <div class="bear-emoji">🐻‍❄️</div>
+          </div>
+          <div class="bear-text">
+            <div class="bear-name">Cuddle Bear</div>
+            <div class="muted">A little friend to hug your memories</div>
+          </div>
+        </div>
+
+        <div class="quick">
+          <strong>Quick options</strong>
+          <div class="quick-row">
+            <button class="btn small" id="downloadBtn">Download Page (HTML)</button>
+            <button class="small" id="resetAll">Reset All</button>
+          </div>
+        </div>
+
+        <div class="instructions">
+          <strong>Instructions</strong>
+          <div class="muted">Upload images, add shayari lines and open the slideshow. Deploy by uploading these files to Vercel/Netlify/GitHub Pages.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- slideshow modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="slideshow" role="dialog" aria-modal="true" aria-label="Slideshow">
+      <button class="ss-close" id="closeModal">✕</button>
+      <div class="ss-controls">
+        <button id="prevBtn">‹</button>
+        <button id="nextBtn">›</button>
+        <button id="pauseBtn">⏸</button>
+      </div>
+      <img id="slideImg" class="slide-img" alt="slideshow image">
+      <div class="slide-caption" id="slideCaption"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
